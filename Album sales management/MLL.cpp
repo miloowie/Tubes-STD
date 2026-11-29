@@ -107,3 +107,99 @@ void printParent(ListParent L){
     }
 }
 
+adrChild createChild(Album x){
+    adrChild C = new ElmChild;
+    C->info = x;
+    C->next = NULL;
+    return C;
+}
+
+adrChild findChild(adrParent P, string judulAlbum){
+    adrChild C = NULL;
+    if (P != NULL) {
+        C = P->child.first;
+        while (C != NULL && C->info.judulAlbum != judulAlbum) {
+            C = C->next;
+        }
+    }
+    return C;
+}
+
+void insertChild(adrParent P, adrChild C){
+    if (C != NULL) {
+        if (P == NULL) {
+            cout << "Grup tidak valid, album " << C->info.judulAlbum << " ditolak" << endl;
+            delete C;
+        } else if (findChild(P, C->info.judulAlbum) != NULL) {
+            cout << "Album " << C->info.judulAlbum << " sudah ada " << endl;
+            delete C;
+        } else if (C->info.totalPenjualan < 0) {
+            cout << "Total penjualan tidak boleh negatif, album " << C->info.judulAlbum << " ditolak" << endl;
+            delete C;
+        } else {
+            if (isEmptyChild(P->child)) {
+                P->child.first = C;            // album pertama
+                P->child.last  = C;
+            } else {
+                P->child.last->next = C;       // sambung di belakang album terakhir
+                P->child.last = C;             // last pindah ke album baru
+            }
+        }
+    }
+}
+
+void deleteChild(adrParent P, string judulAlbum, adrChild &C){
+    C = NULL;
+    if (P == NULL) {
+        cout << "Grup tidak valid" << endl;
+    } else if (isEmptyChild(P->child)) {
+        cout << "Grup " << P->info.namaGrup << " belum punya album, tidak ada yang dihapus" << endl;
+    } else {
+        // cari album + album sebelumnya
+        adrChild Prev = NULL;
+        C = P->child.first;
+        while (C != NULL && C->info.judulAlbum != judulAlbum) {
+            Prev = C;
+            C = C->next;
+        }
+
+        if (C == NULL) {
+            cout << "Album " << judulAlbum << " tidak ditemukan di grup "
+                 << P->info.namaGrup << endl;
+        } else {
+            if (Prev == NULL) {
+                P->child.first = C->next;              // hapus album pertama
+                if (P->child.first == NULL) {
+                    P->child.last = NULL;              // list child jadi kosong
+                }
+            } else {
+                Prev->next = C->next;                  // hapus tengah / terakhir
+                if (C == P->child.last) {
+                    P->child.last = Prev;              // yang dihapus ternyata terakhir
+                }
+            }
+            cout << "Album " << C->info.judulAlbum << " dihapus dari grup "
+                 << P->info.namaGrup << endl;
+            delete C;
+            C = NULL;
+        }
+    }
+}
+
+void     printChild(adrParent P){
+    if (P == NULL) {
+        cout << "Grup tidak valid" << endl;
+    } else if (isEmptyChild(P->child)) {
+        cout << "   (belum ada album)" << endl;
+    } else {
+        adrChild C = P->child.first;
+        int no = 1;
+        while (C != NULL) {
+            cout << "   " << no << ". " << C->info.judulAlbum
+                 << " | " << C->info.tahunRilis
+                 << " | " << C->info.totalPenjualan << " unit" << endl;
+            C = C->next;
+            no++;
+        }
+    }
+}

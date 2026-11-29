@@ -67,7 +67,7 @@ void      printParent(ListParent L);
 //  Operasi wajib: Child List
 // ------------------------------------------------------------
 adrChild createChild(Album x);
-bool     insertChild(adrParent P, adrChild C);        // sisip terurut tahunRilis; false jika tidak valid
+void     insertChild(adrParent P, adrChild C);        
 void     deleteChild(adrParent P, string judulAlbum, adrChild &C);
 adrChild findChild(adrParent P, string judulAlbum);   // NULL jika tidak ditemukan
 void     printChild(adrParent P);
