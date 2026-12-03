@@ -46,6 +46,22 @@ struct ListParent {              // list utama
     adrParent first;
 };
 
+typedef struct ElmAkun *adrAkun;
+
+struct Akun    {
+    string username;
+    string password;
+};
+
+struct ElmAkun {
+    Akun info;
+    adrAkun next;
+};     // elemen
+
+struct ListAkun{
+    adrAkun first;
+};               // list: cuma first, seperti ListParent
+
 // ------------------------------------------------------------
 //  Inisialisasi dan pengecekan list
 // ------------------------------------------------------------
@@ -85,6 +101,13 @@ int totalPenjualan(adrParent P);
 int totalPenjualanSemua(ListParent L);
 adrChild albumTerlaris(adrParent P);
 void     updateChild(adrParent P, string judulAlbum, int penjualanBaru);
+
+void    createListAkun(ListAkun &L);
+adrAkun createAkun(Akun x);
+void    insertAkun(ListAkun &L, adrAkun A);              // insert last, tolak username kembar
+adrAkun findAkun(ListAkun L, string username);           // NULL jika tidak ada
+bool    cekLogin(ListAkun L, string username, string password);
+void    isiAkunDummy(ListAkun &L);                       // azhar dan alicha (pw: 1234)
 // void     rankingGrup(ListParent L);
 // void     penjualanTertinggiPerTahun(ListParent L, int tahun);
 // void     trenPenjualan(adrParent P);

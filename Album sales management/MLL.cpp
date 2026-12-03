@@ -370,3 +370,55 @@ void isiDataDummy(ListParent &L){
     insertChild(P, createChild({"Sparkling Blue", 2024, 260881}));
     insertChild(P, createChild({"NO TRAGEDY", 2026, 1112770}));
 }
+
+void createListAkun(ListAkun &L){
+    L.first = NULL;
+}
+
+adrAkun createAkun(Akun x){
+    adrAkun A = new ElmAkun;
+    A->info = x;
+    A->next = NULL;
+    return A;
+}
+
+adrAkun findAkun(ListAkun L, string username){
+    adrAkun A = L.first;
+    while (A != NULL && A->info.username != username) {
+        A = A->next;
+    }
+    return A;
+}
+
+void insertAkun(ListAkun &L, adrAkun A){
+    if (A != NULL) {
+        if (findAkun(L, A->info.username) != NULL) {
+            cout << "Username " << A->info.username << " sudah terdaftar, ditolak" << endl;
+            delete A;
+        } else {
+            if (L.first == NULL) {
+                L.first = A;
+            } else {
+                adrAkun Q = L.first;
+                while (Q->next != NULL) {
+                    Q = Q->next;
+                }
+                Q->next = A;
+            }
+        }
+    }
+}
+
+bool cekLogin(ListAkun L, string username, string password){
+    bool cocok = false;
+    adrAkun A = findAkun(L, username);
+    if (A != NULL) {
+        cocok = (A->info.password == password);
+    }
+    return cocok;
+}
+
+void isiAkunDummy(ListAkun &L){
+    insertAkun(L, createAkun({"azhar", "1234"}));
+    insertAkun(L, createAkun({"alicha", "1234"}));
+}
