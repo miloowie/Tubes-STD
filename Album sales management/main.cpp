@@ -2,14 +2,12 @@
 #include "MLL.h"
 using namespace std;
 
-void judul(string teks) {
-    cout << endl << "=== " << teks << " ===" << endl;
-}
-
 int main() {
     ListParent L;
-    adrParent P;
+    createListParent(L);
 
+    isiDataDummy(L);
+    printAll(L);
 
     return 0;
 }

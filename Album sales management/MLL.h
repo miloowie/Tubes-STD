@@ -81,13 +81,14 @@ void isiDataDummy(ListParent &L);
 //  Fitur tambahan (opsional) - aktifkan nanti saat implementasi
 // ------------------------------------------------------------
 // int      countChild(adrParent P);
-int      totalPenjualanGrup(adrParent P);
+int totalPenjualan(adrParent P);
+int totalPenjualanSemua(ListParent L);
 adrChild albumTerlaris(adrParent P);
+void     updateChild(adrParent P, string judulAlbum, int penjualanBaru);
 // void     rankingGrup(ListParent L);
 // void     penjualanTertinggiPerTahun(ListParent L, int tahun);
 // void     trenPenjualan(adrParent P);
 // adrChild findAlbumLintasGrup(ListParent L, string judulAlbum, adrParent &P);
-void     updateChild(adrParent P, string judulAlbum, int penjualanBaru);
-void     rekapPenjualan(ListParent L);
+// void     rekapPenjualan(ListParent L);
 
 #endif // MLL_H

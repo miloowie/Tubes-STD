@@ -1,4 +1,5 @@
 #include "MLL.h"
+#include <iomanip> 
 
 void createListParent(ListParent &L) {
     L.first = NULL;
@@ -186,7 +187,7 @@ void deleteChild(adrParent P, string judulAlbum, adrChild &C){
     }
 }
 
-void     printChild(adrParent P){
+void printChild(adrParent P){
     if (P == NULL) {
         cout << "Grup tidak valid" << endl;
     } else if (isEmptyChild(P->child)) {
@@ -202,4 +203,170 @@ void     printChild(adrParent P){
             no++;
         }
     }
+}
+
+int totalPenjualan(adrParent P){
+    int total = 0;
+    if (P != NULL) {
+        adrChild C = P->child.first;
+        while (C != NULL) {
+            total = total + C->info.totalPenjualan;
+            C = C->next;
+        }
+    }
+    return total;
+}
+
+int totalPenjualanSemua(ListParent L){
+    int total = 0;
+    adrParent P = L.first;
+    while (P != NULL) {
+        total = total + totalPenjualan(P);
+        P = P->next;
+    }
+    return total;
+}
+
+adrChild albumTerlaris(adrParent P){
+    adrChild terlaris = NULL;
+    if (P != NULL) {
+        adrChild C = P->child.first;
+        while (C != NULL) {
+            if (terlaris == NULL || C->info.totalPenjualan > terlaris->info.totalPenjualan) {
+                terlaris = C;
+            }
+            C = C->next;
+        }
+    }
+    return terlaris;
+}
+
+void updateChild(adrParent P, string judulAlbum, int tambahan){
+    if (P == NULL) {
+        cout << "Grup tidak valid, update dibatalkan" << endl;
+    } else {
+        adrChild C = findChild(P, judulAlbum);
+        if (C == NULL) {
+            cout << "Album " << judulAlbum << " tidak ditemukan di grup "
+                 << P->info.namaGrup << ", tidak bisa diupdate" << endl;
+        } else if (tambahan <= 0) {
+            cout << "Jumlah tambahan harus lebih dari 0, update dibatalkan" << endl;
+        } else {
+            C->info.totalPenjualan = C->info.totalPenjualan + tambahan;
+            cout << "Penjualan album " << C->info.judulAlbum << " (" << P->info.namaGrup
+                 << ") bertambah " << tambahan << " unit, total sekarang "
+                 << C->info.totalPenjualan << " unit" << endl;
+        }
+    }
+}
+
+void printAll(ListParent L){
+    // garis tabel disimpan sebagai string biasa (bukan fungsi)
+    // lebar isi tabel = 52 karakter di antara dua tanda '|'
+    string garisPenuh = "+" + string(52, '-') + "+";
+    string garisKolom = "+" + string(4, '-') + "+" + string(24, '-') + "+"
+                      + string(7, '-') + "+" + string(14, '-') + "+";
+
+    if (isEmptyParent(L)) {
+        cout << "List parent kosong" << endl;
+    } else {
+        adrParent P = L.first;
+        int nomorGrup = 1;
+        string teks;           // dipakai untuk baris teks panjang
+        string judulAlbum;     // dipakai untuk judul album yang mungkin kepanjangan
+
+        while (P != NULL) {
+            // ---- judul grup ----
+            teks = to_string(nomorGrup) + ". " + P->info.namaGrup + " | " + P->info.agensi;
+            if (teks.length() > 50) {
+                teks = teks.substr(0, 48) + "..";
+            }
+            cout << garisPenuh << endl;
+            cout << "| " << left << setw(50) << teks << " |" << endl;
+
+            if (isEmptyChild(P->child)) {
+                // ---- grup tanpa album ----
+                cout << garisPenuh << endl;
+                cout << "| " << left << setw(50) << "(belum ada album)" << " |" << endl;
+            } else {
+                // ---- header kolom ----
+                cout << garisKolom << endl;
+                cout << "| " << left << setw(2) << "No"
+                     << " | " << left << setw(22) << "Judul Album"
+                     << " | " << left << setw(5) << "Tahun"
+                     << " | " << right << setw(12) << "Terjual" << " |" << endl;
+                cout << garisKolom << endl;
+
+                // ---- isi: album-album milik grup ----
+                adrChild C = P->child.first;
+                int no = 1;
+                while (C != NULL) {
+                    judulAlbum = C->info.judulAlbum;
+                    if (judulAlbum.length() > 22) {
+                        judulAlbum = judulAlbum.substr(0, 20) + "..";
+                    }
+                    cout << "| " << right << setw(2) << no
+                         << " | " << left << setw(22) << judulAlbum
+                         << " | " << right << setw(5) << C->info.tahunRilis
+                         << " | " << right << setw(12) << C->info.totalPenjualan << " |" << endl;
+                    C = C->next;
+                    no++;
+                }
+
+                // ---- ringkasan grup ----
+                cout << garisPenuh << endl;
+                teks = "Total penjualan grup : " + to_string(totalPenjualan(P)) + " unit";
+                cout << "| " << left << setw(50) << teks << " |" << endl;
+
+                adrChild terlaris = albumTerlaris(P);      // aman, grup ini pasti punya album
+                judulAlbum = terlaris->info.judulAlbum;
+                if (judulAlbum.length() > 22) {
+                    judulAlbum = judulAlbum.substr(0, 20) + "..";
+                }
+                teks = "Album terlaris       : " + judulAlbum
+                       + " (" + to_string(terlaris->info.totalPenjualan) + " unit)";
+                if (teks.length() > 50) {
+                    teks = teks.substr(0, 48) + "..";
+                }
+                cout << "| " << left << setw(50) << teks << " |" << endl;
+            }
+            cout << garisPenuh << endl;
+            cout << endl;
+            P = P->next;
+            nomorGrup++;
+        }
+
+        // ---- total keseluruhan ----
+        teks = "TOTAL PENJUALAN KESELURUHAN : " + to_string(totalPenjualanSemua(L)) + " unit";
+        cout << garisPenuh << endl;
+        cout << "| " << left << setw(50) << teks << " |" << endl;
+        cout << garisPenuh << endl;
+    }
+}
+
+void isiDataDummy(ListParent &L){
+    adrParent P;
+
+    // ----- Parent (grup) -----
+    insertParent(L, createParent({"AESPA", "SM Entertainment"}));
+    insertParent(L, createParent({"NewJeans", "ADOR"}));
+    insertParent(L, createParent({"Lngshot", "More Vision"}));
+    insertParent(L, createParent({"TWS", "Pledis Entertainment"}));
+
+    // ----- Child (album) per grup -----
+    P = findParent(L, "AESPA");
+    insertChild(P, createChild({"Girls", 2022, 1126068}));
+    insertChild(P, createChild({"MY WORLD", 2023, 1698784}));
+
+    P = findParent(L, "NewJeans");
+    insertChild(P, createChild({"OMG", 2023, 701241}));
+    insertChild(P, createChild({"Get Up", 2023, 1650181}));
+
+    P = findParent(L, "Lngshot");
+    insertChild(P, createChild({"SHOT CALLERS", 2026, 43501}));
+    insertChild(P, createChild({"S.W.I.S.H.", 2026, 380000}));
+
+    P = findParent(L, "TWS");
+    insertChild(P, createChild({"Sparkling Blue", 2024, 260881}));
+    insertChild(P, createChild({"NO TRAGEDY", 2026, 1112770}));
 }
