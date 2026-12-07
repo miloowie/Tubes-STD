@@ -114,4 +114,51 @@ void    isiAkunDummy(ListAkun &L);                       // azhar dan alicha (pw
 // adrChild findAlbumLintasGrup(ListParent L, string judulAlbum, adrParent &P);
 // void     rekapPenjualan(ListParent L);
 
+// ------------------------------------------------------------
+//  Antarmuka: tampilan, input, login, dan menu (dipindahkan dari main.cpp)
+// ------------------------------------------------------------
+// --- pesan status ---
+void      pesanOk(string t);
+void      pesanGagal(string t);
+void      pesanInfo(string t);
+
+// --- kotak / box ---
+void      garisBox(char c);
+void      barisBox(string teks);
+void      tengahBox(string teks);
+void      kiriKananBox(string kiri, string kanan);
+void      judulMenu(string teks);
+void      banner();
+
+// --- input yang aman ---
+string    kecil(string s);
+string    rapikan(string s);
+string    bacaBaris(string prompt);
+string    bacaTeks(string prompt);
+int       bacaAngka(string prompt, int minimal, int maksimal);
+bool      tanya(string prompt);
+void      tungguEnter();
+
+// --- fungsi bantu data ---
+int       hitungGrup(ListParent L);
+int       hitungAlbum(adrParent P);
+string    samakanNama(ListParent L, string input);
+string    samakanJudul(adrParent P, string input);
+adrParent pilihGrup(ListParent L);
+void      formAlbum(adrParent P);
+
+// --- login ---
+bool      halamanLogin(ListAkun &LA, string &userAktif);
+
+// --- menu ---
+void      tampilMenu(string user, ListParent L);
+void      menuTambahGrup(ListParent &L);
+void      menuTambahAlbum(ListParent &L);
+void      menuGrupDanAlbum(ListParent &L);
+void      menuUpdatePenjualan(ListParent &L);
+void      menuTampilSemua(ListParent L);
+void      menuLihatAlbum(ListParent L);
+void      menuCari(ListParent L);
+void      menuHapus(ListParent &L);
+
 #endif // MLL_H
