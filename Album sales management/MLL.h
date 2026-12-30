@@ -108,11 +108,6 @@ void    insertAkun(ListAkun &L, adrAkun A);              // insert last, tolak u
 adrAkun findAkun(ListAkun L, string username);           // NULL jika tidak ada
 bool    cekLogin(ListAkun L, string username, string password);
 void    isiAkunDummy(ListAkun &L);                       // azhar dan alicha (pw: 1234)
-// void     rankingGrup(ListParent L);
-// void     penjualanTertinggiPerTahun(ListParent L, int tahun);
-// void     trenPenjualan(adrParent P);
-// adrChild findAlbumLintasGrup(ListParent L, string judulAlbum, adrParent &P);
-// void     rekapPenjualan(ListParent L);
 
 // ------------------------------------------------------------
 //  Antarmuka: tampilan, input, login, dan menu (dipindahkan dari main.cpp)
