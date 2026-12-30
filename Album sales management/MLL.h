@@ -96,7 +96,6 @@ void isiDataDummy(ListParent &L);
 // ------------------------------------------------------------
 //  Fitur tambahan (opsional) - aktifkan nanti saat implementasi
 // ------------------------------------------------------------
-// int      countChild(adrParent P);
 int totalPenjualan(adrParent P);
 int totalPenjualanSemua(ListParent L);
 adrChild albumTerlaris(adrParent P);
